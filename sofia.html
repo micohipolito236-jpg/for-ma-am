@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Valentine ❤️</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:url("ph.jpg") no-repeat center center/cover;
+    font-family:sans-serif;
+    overflow:hidden;
+    cursor:none;
+}
+
+.container{
+    background:rgba(255,240,243,0.9);
+    padding:60px;
+    border-radius:30px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+/* floating hearts */
+.heart{
+ position:absolute;
+ color:white;
+ animation:floatUp linear infinite;
+}
+@keyframes floatUp{
+ from{transform:translateY(100vh);}
+ to{transform:translateY(-10vh);}
+}
+
+/* buttons */
+button{
+ padding:14px 40px;
+ border:none;
+ border-radius:50px;
+ background:linear-gradient(135deg,#ff4d6d,#c9184a);
+ color:white;
+ cursor:pointer;
+ transition:0.3s;
+}
+button:hover{ transform:scale(1.05); }
+
+/* cursor */
+.cursor-heart{
+ position:fixed;
+ font-size:20px;
+ pointer-events:none;
+ transform:translate(-50%,-50%);
+ text-shadow:0 0 10px #ff4d6d;
+}
+
+/* mobile */
+@media(max-width:600px){
+ .container{width:90%; padding:30px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>Sofia ❤️</h1>
+<p>You're my Valentine today and always.</p>
+<button onclick="location.href='loveletter.html'">Read My Letter</button>
+</div>
+
+<div class="cursor-heart" id="cursor">❤</div>
+
+<script>
+for(let i=0;i<30;i++){
+ let h=document.createElement("div");
+ h.className="heart";
+ h.innerHTML="❤";
+ h.style.left=Math.random()*100+"vw";
+ h.style.fontSize=(Math.random()*20+10)+"px";
+ h.style.animationDuration=(Math.random()*5+5)+"s";
+ document.body.appendChild(h);
+}
+
+const cursor=document.getElementById("cursor");
+document.addEventListener("mousemove",e=>{
+ cursor.style.top=e.clientY+"px";
+ cursor.style.left=e.clientX+"px";
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Valentine's Day ❤️</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:url("bg.avif") no-repeat center center/cover;
+    font-family:sans-serif;
+    color:white;
+    overflow:hidden;
+    cursor:none;
+}
+
+.intro{
+    text-align:center;
+    animation:fadeOut 4s forwards;
+    animation-delay:4s;
+}
+
+@keyframes fadeOut{ to{opacity:0; visibility:hidden;} }
+
+.login{
+    display:none;
+    background:#fff0f3;
+    padding:50px;
+    border-radius:30px;
+    color:#4a0d16;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+/* 💎 Buttons */
+button{
+    margin-top:20px;
+    padding:14px 40px;
+    border:none;
+    border-radius:50px;
+    background:linear-gradient(135deg,#ff4d6d,#c9184a);
+    color:white;
+    cursor:pointer;
+    box-shadow:0 8px 20px rgba(0,0,0,0.25);
+    transition:0.3s;
+}
+button:hover{ transform:translateY(-3px) scale(1.05); }
+
+/* 💓 cursor */
+.cursor-heart{
+    position:fixed;
+    font-size:20px;
+    pointer-events:none;
+    transform:translate(-50%,-50%);
+    text-shadow:0 0 10px #ff4d6d,0 0 20px #ff4d6d;
+}
+
+/* 📱 mobile */
+@media(max-width:600px){
+ .login{width:90%; padding:30px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="intro">
+<h1>Happy Valentine's Day ❤️</h1>
+<p>I prepared something special for you</p>
+</div>
+
+<div class="login" id="loginBox">
+<h1>Enter the password</h1>
+<input type="password" id="pass"><br>
+<button onclick="checkPass()">Enter</button>
+</div>
+
+<div class="cursor-heart" id="cursor">❤</div>
+
+<script>
+setTimeout(()=>{ document.getElementById("loginBox").style.display="block"; },4000);
+
+function checkPass(){
+ if(pass.value.toLowerCase()==="sofia") window.location="sofia.html";
+ else alert("Hint: your beautiful name");
+}
+
+const cursor=document.getElementById("cursor");
+document.addEventListener("mousemove",e=>{
+ cursor.style.top=e.clientY+"px";
+ cursor.style.left=e.clientX+"px";
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine ❤️</title>
+
+<style>
+body{
+ margin:0;
+ height:100vh;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ background:url("ph.jpg") no-repeat center center/cover;
+ font-family:sans-serif;
+ cursor:none;
+ overflow:hidden;
+}
+
+.container{
+ background:rgba(255,240,243,0.9);
+ padding:60px;
+ border-radius:30px;
+ text-align:center;
+ box-shadow:0 10px 30px rgba(0,0,0,0.3);
+ position:relative;
+}
+
+button{
+ padding:14px 40px;
+ border:none;
+ border-radius:50px;
+ background:linear-gradient(135deg,#ff4d6d,#c9184a);
+ color:white;
+ cursor:pointer;
+ margin:10px;
+ transition:0.3s;
+ font-size:16px;
+}
+
+button:hover{ transform:scale(1.05); }
+
+.no{
+ background:#ffd6e0;
+ color:#4a0d16;
+ position:absolute;
+}
+
+/* message */
+#message{
+ margin-top:20px;
+ font-style:italic;
+ color:#4a0d16;
+}
+
+/* fireworks */
+.firework{
+ position:absolute;
+ width:8px;
+ height:8px;
+ border-radius:50%;
+ animation:explode 1s ease-out forwards;
+}
+
+@keyframes explode{
+ to{
+  transform:translate(var(--x),var(--y));
+  opacity:0;
+ }
+}
+
+/* glowing cursor */
+.cursor-heart{
+ position:fixed;
+ font-size:20px;
+ pointer-events:none;
+ transform:translate(-50%,-50%);
+ text-shadow:0 0 10px #ff4d6d;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="box">
+<h1>Will you let me continue pursuing you?</h1>
+
+<button id="yesBtn" onclick="yesAnswer()">Yes</button>
+<button class="no" id="noBtn">No 🤍</button>
+
+<p id="message"></p>
+</div>
+
+<div class="cursor-heart" id="cursor">❤</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const box = document.getElementById("box");
+const msg = document.getElementById("message");
+
+let dodgeCount = 0;
+
+/* 🚫 No button runs away */
+noBtn.addEventListener("mouseover", () => {
+    const boxRect = box.getBoundingClientRect();
+    const maxX = boxRect.width - noBtn.offsetWidth;
+    const maxY = boxRect.height - noBtn.offsetHeight;
+
+    noBtn.style.left = Math.random() * maxX + "px";
+    noBtn.style.top = Math.random() * maxY + "px";
+
+    dodgeCount++;
+
+    const messages = [
+        "Hey! Why are you chasing No? HAHAHAHAHHAA",
+        "You can't escape love HAHAHAHAHHA",
+        "Try clicking Yes instead hihi",
+        "Are you sure about that? ",
+        "The Yes button looks better, try mo HAHAHA",
+        "Okay this is getting funny HAHAHAHHA"
+    ];
+
+    msg.textContent = messages[dodgeCount % messages.length];
+
+    /* YES grows */
+    yesBtn.style.transform = `scale(${1 + dodgeCount * 0.08})`;
+});
+
+/* 🎆 Fireworks + final message */
+function yesAnswer(){
+    msg.innerHTML = "HAHAHAHAHHAHAHAHA YES!";
+
+    for(let i=0;i<120;i++){
+        const fw = document.createElement("div");
+        fw.className = "firework";
+        fw.style.background = `hsl(${Math.random()*360},100%,60%)`;
+        fw.style.left = "50%";
+        fw.style.top = "50%";
+
+        const angle = Math.random()*2*Math.PI;
+        const radius = Math.random()*400+100;
+
+        fw.style.setProperty("--x", Math.cos(angle)*radius+"px");
+        fw.style.setProperty("--y", Math.sin(angle)*radius+"px");
+
+        document.body.appendChild(fw);
+        setTimeout(()=>fw.remove(),1000);
+    }
+}
+
+/* glowing cursor */
+const cursor=document.getElementById("cursor");
+document.addEventListener("mousemove",e=>{
+ cursor.style.top=e.clientY+"px";
+ cursor.style.left=e.clientX+"px";
+});
+</script>
+
+</body>
+</html>
